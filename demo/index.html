@@ -5867,7 +5867,6 @@ const showLogin0=showLogin;
 showLogin=function(...a){showLogin0(...a);const box=document.querySelector('#app .boxmsg.auth');if(!box)return;
   const demoHere=window.__PREVIEW||!START.t;  // live service: only on the organization-code screen, never on a city's own sign-in page
   let html='';
-  if(!START.t)html+=`<p class="small muted" style="margin:14px 0 0;text-align:center">Intellisoft staff: use organization code <b>intellisoft</b>.</p>`;
   if(demoHere)html+=`<div class="demobox"><div class="demohead">Try a demo — no sign-up${window.__PREVIEW?' <span class="muted">· password '+esc('Demo-Password-2026')+'</span>':''}</div><div class="demochips">${DEMO_ROLES.map(d=>`<button type="button" class="chip" data-demo="${d[0]}">${esc(d[2])}</button>`).join('')}</div><div class="small muted">${window.__PREVIEW?'Signs in with the sample account for that role, including the one-time code.':'Opens the live demo: a complete sample city running in your browser. Nothing you enter is saved on our servers.'}</div></div>`;
   const foot=box.querySelector('.authfoot');if(foot)foot.insertAdjacentHTML('beforebegin',html);else box.insertAdjacentHTML('beforeend',html);
   box.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>{b.disabled=true;b.textContent='Opening…';demoGo(b.dataset.demo)})};
